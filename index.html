@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="sd" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GPU جو مڪمل گائيڊ: ليپ ٽاپن کان وٽي AI سپرڪمپيوٽرز تائين</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --nvidia-green: #76b900;
+            --amd-red: #ed1c24;
+            --intel-blue: #0071c5;
+            --apple-gray: #333333;
+            --gradient-ai: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-gaming: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-creative: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Noto Sans Arabic', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #0a0a0f;
+            color: #e0e0ff;
+            line-height: 1.8;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            text-align: right;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(rgba(10,10,15,0.9), rgba(10,10,15,0.9)), 
+                        url('https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=2065');
+            background-size: cover;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            border: 1px solid #222244;
+        }
+
+        h1 {
+            font-size: 3.2rem;
+            background: linear-gradient(90deg, #00d4ff, #ff00cc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+            text-shadow: 0 5px 15px rgba(0, 212, 255, 0.3);
+            font-weight: 800;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            color: #a0a0ff;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+        }
+
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 40px 0;
+        }
+
+        .tab-btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            background: #1a1a2e;
+            color: #a0a0ff;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .tab-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .tab-btn.active {
+            background: var(--gradient-ai);
+            color: white;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin: 40px 0 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid;
+            border-image: var(--gradient-ai) 1;
+            color: #00d4ff;
+            text-align: right;
+        }
+
+        .gpu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .gpu-card {
+            background: #1a1a2e;
+            border-radius: 15px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            border: 1px solid #2a2a3e;
+            position: relative;
+            overflow: hidden;
+            text-align: right;
+        }
+
+        .gpu-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            border-color: #3a3a5e;
+        }
+
+        .gpu-card.nvidia { border-top: 5px solid var(--nvidia-green); }
+        .gpu-card.amd { border-top: 5px solid var(--amd-red); }
+        .gpu-card.intel { border-top: 5px solid var(--intel-blue); }
+        .gpu-card.apple { border-top: 5px solid var(--apple-gray); }
+
+        .gpu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .gpu-brand {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .gpu-model {
+            font-size: 1.5rem;
+            color: #ffffff;
+            margin: 15px 0;
+            text-align: right;
+        }
+
+        .spec-list {
+            list-style: none;
+            margin: 20px 0;
+            text-align: right;
+        }
+
+        .spec-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid #2a2a3e;
+            display: flex;
+            justify-content: space-between;
+            flex-direction: row-reverse;
+        }
+
+        .spec-list li:last-child {
+            border-bottom: none;
+        }
+
+        .spec-label {
+            color: #a0a0ff;
+            margin-right: 10px;
+        }
+
+        .spec-value {
+            font-weight: 600;
+            color: #ffffff;
+            margin-left: 10px;
+        }
+
+        .use-case {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin: 5px;
+        }
+
+        .use-case.gaming { background: var(--gradient-gaming); }
+        .use-case.ai { background: var(--gradient-ai); }
+        .use-case.creative { background: var(--gradient-creative); }
+        .use-case.professional { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+
+        .performance-bar {
+            height: 10px;
+            background: #2a2a3e;
+            border-radius: 5px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+
+        .performance-fill {
+            height: 100%;
+            border-radius: 5px;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            background: #1a1a2e;
+            border-radius: 10px;
+            overflow: hidden;
+            text-align: right;
+        }
+
+        .comparison-table th {
+            background: #2a2a3e;
+            padding: 15px;
+            text-align: right;
+            font-weight: 600;
+        }
+
+        .comparison-table td {
+            padding: 15px;
+            border-bottom: 1px solid #2a2a3e;
+            text-align: right;
+        }
+
+        .comparison-table tr:hover {
+            background: #252540;
+        }
+
+        .icon {
+            margin-left: 8px;
+            font-size: 1.2rem;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 1px solid #2a2a3e;
+            color: #8888aa;
+            direction: rtl;
+        }
+
+        .glossary {
+            background: #1a1a2e;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 40px 0;
+            text-align: right;
+        }
+
+        .recommendation-box {
+            background: #1a1a2e;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 25px 0;
+            border-right: 5px solid #00d4ff;
+        }
+
+        .urdu-note {
+            background: #2a2a3e;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-right: 3px solid #ffcc00;
+            font-style: italic;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            .gpu-grid { grid-template-columns: 1fr; }
+            .nav-tabs { flex-direction: column; }
+            .tab-btn { width: 100%; }
+            .section-title { font-size: 1.8rem; }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <h1>🚀 GPU جو مڪمل گائيڊ</h1>
+        <p class="subtitle">ليپ ٽاپ گرافڪس کان وٽي AI سپرڪمپيوٽرز تائين - هر شي انسانن لاءِ آسان سنڌي ۾</p>
+        <p>سينيئر AI انجنيئر ۽ ويب ڊوپلپر پاران | تازي ترميم: 2025 جو پهريون ڇهه مهينو</p>
+    </header>
+
+    <div class="nav-tabs">
+        <button class="tab-btn active" onclick="showSection('laptops')">
+            <i class="fas fa-laptop icon"></i> ليپ ٽاپ GPU
+        </button>
+        <button class="tab-btn" onclick="showSection('gaming')">
+            <i class="fas fa-gamepad icon"></i> گيمنگ ۽ ڪريٽو
+        </button>
+        <button class="tab-btn" onclick="showSection('ai')">
+            <i class="fas fa-brain icon"></i> AI ۽ ڊيٽا سينٽر
+        </button>
+        <button class="tab-btn" onclick="showSection('comparison')">
+            <i class="fas fa-balance-scale icon"></i> مقابلو
+        </button>
+        <button class="tab-btn" onclick="showSection('glossary')">
+            <i class="fas fa-book icon"></i> GPU لغت
+        </button>
+    </div>
+
+    <!-- ليپ ٽاپ GPU سيڪشن -->
+    <section id="laptops" class="section active">
+        <h2 class="section-title">💻 ليپ ٽاپ GPU - ڪم جي جاءِ تي طاقت</h2>
+        <p>هاڻوڪي ليپ ٽاپ گيمنگ، AI ترقي، ۽ پيشه ورانہ ڪم سنڀالڻ جي قابل آهن. هتي ڇا اهم آهي:</p>
+        
+        <div class="gpu-grid">
+            <!-- NVIDIA ليپ ٽاپ GPU -->
+            <div class="gpu-card nvidia">
+                <div class="gpu-header">
+                    <div class="gpu-brand" style="color: var(--nvidia-green);">
+                        <i class="fab fa-nvidia"></i> NVIDIA
+                    </div>
+                    <span class="use-case gaming">گيمنگ</span>
+                    <span class="use-case ai">AI ڊولپمنٽ</span>
+                </div>
+                <h3 class="gpu-model">RTX 4090 ليپ ٽاپ</h3>
+                <ul class="spec-list">
+                    <li><span class="spec-label">وڊيو ريم</span><span class="spec-value">16GB GDDR6</span></li>
+                    <li><span class="spec-label">طاقت جو استعمال</span><span class="spec-value">80-150W</span></li>
+                    <li><span class="spec-label">CUDA ڪور</span><span class="spec-value">9,728</span></li>
+                    <li><span class="spec-label">AI پرفارمينس</span><span class="spec-value">330 TFLOPS</span></li>
+                    <li><span class="spec-label">DLSS سپورٽ</span><span class="spec-value">ها (فریم جنریشن)</span></li>
+                </ul>
+                <div class="performance-bar">
+                    <div class="performance-fill" style="width: 95%; background: var(--nvidia-green);"></div>
+                </div>
+                <p><strong>ڇا لاءِ بهتر:</strong> اعليٰ پاڻيءَ جي گيمنگ، AI ماڊل ٽريننگ، 3D رينڊرنگ سفر ۾</p>
+            </div>
+
+            <!-- AMD ليپ ٽاپ GPU -->
+            <div class="gpu-card amd">
+                <div class="gpu-header">
+                    <div class="gpu-brand" style="color: var(--amd-red);">
+                        <i class="fab fa-amd"></i> AMD
+                    </div>
+                    <span class="use-case gaming">گيمنگ</span>
+                    <span class="use-case creative">مواد ٺاھڻ</span>
+                </div>
+                <h3 class="gpu-model">RX 7900M</h3>
+                <ul class="spec-list">
+                    <li><span class="spec-label">وڊيو ريم</span><span class="spec-value">16GB GDDR6</span></li>
+                    <li><span class="spec-label">طاقت جو استعمال</span><span class="spec-value">160W</span></li>
+                    <li><span class="spec-label">اسٽريم پروسيسر</span><span class="spec-value">4,608</span></li>
+                    <li><span class="spec-label">رے ٽريسينگ</span><span class="spec-value">2nd جنریشن</span></li>
+                    <li><span class="spec-label">FSR سپورٽ</span><span class="spec-value">FSR 3</span></li>
+                </ul>
+                <div class="performance-bar">
+                    <div class="performance-fill" style="width: 85%; background: var(--amd-red);"></div>
+                </div>
+                <p><strong>ڇا لاءِ بهتر:</strong> گيمنگ، ويڊيو ايڊيٽنگ، چڱي قيمت جي پرفارمينس</p>
+            </div>
+
+            <!-- Apple Silicon -->
+            <div class="gpu-card apple">
+                <div class="gpu-header">
+                    <div class="gpu-brand" style="color: var(--apple-gray);">
+                        <i class="fab fa-apple"></i> Apple
+                    </div>
+                    <span class="use-case creative">ڪريٽو</span>
+                    <span class="use-case professional">پيشه ورانہ ايپس</span>
+                </div>
+                <h3 class="gpu-model">M3 Max (40-core GPU)</h3>
+                <ul class="spec-list">
+                    <li><span class="spec-label">متحد ريم</span><span class="spec-value">128GB تائين</span></li>
+                    <li><span class="spec-label">پاور ايڇيشينسي</span><span class="spec-value">انتھائي بهتر</span></li>
+                    <li><span class="spec-label">نيورل انجڻ</span><span class="spec-value">16-core</span></li>
+                    <li><span class="spec-label">ميڊيا انجڻ</span><span class="spec-value">HW AV1</span></li>
+                    <li><span class="spec-label">بيٽري جي عمر</span><span class="spec-value">20+ ڪلاڪ</span></li>
+                </ul>
+                <div class="performance-bar">
+                    <div class="performance-fill" style="width: 88%; background: var(--apple-gray);"></div>
+                </div>
+                <p><strong>ڇا لاءِ بهتر:</strong> ويڊيو ايڊيٽنگ، ايپ ڊولپمنٽ، AI انفيئرنس، بيٽري جي ڊگھي عمر</p>
+            </div>
+        </div>
+        
+        <div class="recommendation-box">
+            <h3 style="color: #00ffcc; margin-bottom: 15px;">📊 ليپ ٽاپ GPU چونڊ جو گائيڊ:</h3>
+            <ul style="list-style: none; margin-right: 20px;">
+                <li style="padding: 8px 0;">🎮 <strong>گيمنگ لاءِ:</strong> NVIDIA RTX 4060/4070 (6-8GB VRAM)</li>
+                <li style="padding: 8px 0;">💼 <strong>ڪم لاءِ:</strong> Apple M2/M3 سيريز (ايڇيشينسي لاءِ)</li>
+                <li style="padding: 8px 0;">🧠 <strong>AI ڊولپمنٽ لاءِ:</strong> NVIDIA RTX 4080/4090 ليپ ٽاپ (ڪاٺو وڌيڪ)</li>
+                <li style="padding: 8px 0;">🎨 <strong>ڊزائنرن لاءِ:</strong> AMD RX سيريز يا NVIDIA RTX سيريز</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- گيمنگ ۽ ڪريٽو سيڪشن -->
+    <section id="gaming" class="section">
+        <h2 class="section-title">🎮 گيمنگ ۽ ڪريٽو ورڪسٽيشن GPU</h2>
+        <p>هي شوقين ماڻهن، ڊوپلپرن، ۽ پيشه ورانہ تخليق ڪندڙن لاءِ بهترين آپشن آهن.</p>
+        
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>GPU ماڊل</th>
+                    <th>وڊيو ريم</th>
+                    <th>قيمت</th>
+                    <th>گيمنگ (4K)</th>
+                    <th>AI/ML</th>
+                    <th>3D رينڊرنگ</th>
+                    <th>ڇا لاءِ بهتر</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong style="color: var(--nvidia-green);">NVIDIA RTX 4090</strong></td>
+                    <td>24GB</td>
+                    <td>$1,599</td>
+                    <td>⭐️⭐️⭐️⭐️⭐️</td>
+                    <td>⭐️⭐️⭐️⭐️⭐️</td>
+                    <td>⭐️⭐️⭐️⭐️⭐️</td>
+                    <td>هر قسم جي اعليٰ پاڻيءَ وارو ڪم</td>
+                </tr>
+                <tr>
+                    <td><strong style="color: var(--amd-red);">AMD RX 7900 XTX</strong></td>
+                    <td>24GB</td>
+                    <td>$999</td>
+                    <td>⭐️⭐️⭐️⭐️⭐️</td>
+                    <td>⭐️⭐️⭐️</td>
+                    <td>⭐️⭐️⭐️⭐️</td>
+                    <td>مڪمل گيمنگ ۽ قيمت جي بهترين</td>
+                </tr>
+                <tr>
+                    <td><strong style="color: var(--nvidia-green);">NVIDIA RTX 4080 SUPER</strong></td>
+                    <td>16GB</td>
+                    <td>$999</td>
+                    <td>⭐️⭐️⭐️⭐️</td>
+                    <td>⭐️⭐️⭐️⭐️</td>
+                    <td>⭐️⭐️⭐️⭐️</td>
+                    <td>اعليٰ گيمنگ ۽ ڊولپمنٽ</td>
+                </tr>
+                <tr>
+                    <td><strong style="color: var(--intel-blue);">Intel Arc A770</strong></td>
+                    <td>16GB</td>
+                    <td>$329</td>
+                    <td>⭐️⭐️⭐️</td>
+                    <td>⭐️⭐️</td>
+                    <td>⭐️⭐️⭐️</td>
+                    <td>گھٽ قيمت ۾ مواد ٺاھڻ</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div class="recommendation-box">
+            <h3 style="color: #ff6b6b; margin-bottom: 15px;">🎯 گيمنگ GPU چونڊ جو سهڪار:</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 20px;">
+                <div>
+                    <h4 style="color: #ffcc00;">💵 گھٽ قيمت ($300-500)</h4>
+                    <p>• NVIDIA RTX 4060 Ti</p>
+                    <p>• AMD RX 7700 XT</p>
+                    <p>• 1080p گيمنگ لاءِ بهترين</p>
+                </div>
+                <div>
+                    <h4 style="color: #00ffcc;">💰 وچولي قيمت ($500-800)</h4>
+                    <p>• NVIDIA RTX 4070 SUPER</p>
+                    <p>• AMD RX 7800 XT</p>
+                    <p>• 1440p گيمنگ لاءِ بهترين</p>
+                </div>
+                <div>
+                    <h4 style="color: #ff00cc;">🏆 اعليٰ قيمت ($800+)</h4>
+                    <p>• NVIDIA RTX 4080 SUPER</p>
+                    <p>• AMD RX 7900 XTX</p>
+                    <p>• 4K گيمنگ لاءِ بهترين</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI ۽ ڊيٽا سينٽر سيڪشن -->
+    <section id="ai" class="section">
+        <h2 class="section-title">🧠 AI ۽ ڊيٽا سينٽر GPU - AI جي ذهن جي پٺيان طاقت</h2>
+        <p>هي طاقتور GPU ChatGPT هلائيندا آهن، AI ماڊل ٽرين ڪندا آهن، ۽ سائنسي تحقيق هلائيندا آهن.</p>
+        
+        <div class="gpu-grid">
+            <!-- NVIDIA H200 -->
+            <div class="gpu-card nvidia">
+                <div class="gpu-header">
+                    <div class="gpu-brand" style="color: var(--nvidia-green);">
+                        <i class="fab fa-nvidia"></i> NVIDIA H200
+                    </div>
+                    <span class="use-case ai">AI ٽريننگ</span>
+                    <span class="use-case professional">ڊيٽا سينٽر</span>
+                </div>
+                <h3 class="gpu-model">Hopper آرڪيٽيڪچر</h3>
+                <ul class="spec-list">
+                    <li><span class="spec-label">رم</span><span class="spec-value">141GB HBM3e</span></li>
+                    <li><span class="spec-label">ميموري بينڊوٿ</span><span class="spec-value">4.8TB/سيڪنڊ</span></li>
+                    <li><span class="spec-label">AI پرفارمينس</span><span class="spec-value">1,979 TFLOPS</span></li>
+                    <li><span class="spec-label">طاقت</span><span class="spec-value">700W</span></li>
+                    <li><span class="spec-label">قيمت</span><span class="spec-value">~$40,000</span></li>
+                </ul>
+                <p><strong>ڇا هلائي ٿو:</strong> GPT-4، Claude، مڪمل LLM ٽريننگ</p>
+            </div>
+
+            <!-- AMD MI300X -->
+            <div class="gpu-card amd">
+                <div class="gpu-header">
+                    <div class="gpu-brand" style="color: var(--amd-red);">
+                        <i class="fab fa-amd"></i> AMD MI300X
+                    </div>
+                    <span class="use-case ai">AI انفيئرنس</span>
+                    <span class="use-case professional">HPC</span>
+                </div>
+                <h3 class="gpu-model">CDNA 3 آرڪيٽيڪچر</h3>
+                <ul class="spec-list">
+                    <li><span class="spec-label">رم</span><span class="spec-value">192GB HBM3</span></li>
+                    <li><span class="spec-label">ميموري بينڊوٿ</span><span class="spec-value">5.3TB/سيڪنڊ</span></li>
+                    <li><span class="spec-label">AI پرفارمينس</span><span class="spec-value">1,310 TFLOPS</span></li>
+                    <li><span class="spec-label">طاقت</span><span class="spec-value">750W</span></li>
+                    <li><span class="spec-label">قيمت</span><span class="spec-value">~$15,000</span></li>
+                </ul>
+                <p><strong>ڇا هلائي ٿو:</strong> وڏا ماڊل انفيئرنس، سائنسي ڪمپيوٽنگ</p>
+            </div>
+
+            <!-- Google TPU -->
+            <div class="gpu-card" style="border-top: 5px solid #4285f4;">
+                <div class="gpu-header">
+                    <div class="gpu-brand" style="color: #4285f4;">
+                        <i class="fab fa-google"></i> Google TPU v5p
+                    </div>
+                    <span class="use-case ai">AI سپرڪمپيوٽنگ</span>
+                </div>
+                <h3 class="gpu-model">Tensor پروسيسنگ يونٽ</h3>
+                <ul class="spec-list">
+                    <li><span class="spec-label">پرفارمينس</span><span class="spec-value">459 TFLOPS</span></li>
+                    <li><span class="spec-label">رم</span><span class="spec-value">95GB HBM</span></li>
+                    <li><span class="spec-label">انٽرڪنيڪٽ</span><span class="spec-value">4.8Tb/سيڪنڊ</span></li>
+                    <li><span class="spec-label">ايڪوسسٽم</span><span class="spec-value">TensorFlow/JAX</span></li>
+                    <li><span class="spec-label">دستيابگي</span><span class="spec-value">Google Cloud تي صرف</span></li>
+                </ul>
+                <p><strong>ڇا هلائي ٿو:</strong> Google جا AI ماڊل، تحقيق وارا پراجيڪٽ</p>
+            </div>
+        </div>
+        
+        <div class="urdu-note">
+            <h4 style="color: #ffcc00;">💡 خاص نوٽ AI ڊولپرن لاءِ:</h4>
+            <p>جڏهن توهان AI ماڊل ٽرين ڪريو ٿا، GPU جو VRAM سڀ کان اهم هوندو آهي. وڏو VRAM = وڏو AI ماڊل. CUDA سپورٽ AI لائبريرين لاءِ به ضروري آهي.</p>
+        </div>
+    </section>
+
+    <!-- مقابلو سيڪشن -->
+    <section id="comparison" class="section">
+        <h2 class="section-title">⚖️ GPU چونڊ گائيڊ - توهان ڇا خريد ڪريو؟</h2>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; margin: 40px 0;">
+            <div style="background: var(--gradient-gaming); padding: 25px; border-radius: 15px;">
+                <h3 style="color: white; margin-bottom: 15px;">🎮 گيمرن لاءِ</h3>
+                <ul style="list-style: none; color: white;">
+                    <li style="padding: 10px 0;"><strong>گھٽ قيمت ($300-500):</strong> RTX 4060 Ti / RX 7700 XT</li>
+                    <li style="padding: 10px 0;"><strong>وچولي قيمت ($500-800):</strong> RTX 4070 SUPER / RX 7800 XT</li>
+                    <li style="padding: 10px 0;"><strong>اعليٰ قيمت ($800+):</strong> RTX 4080 SUPER / RX 7900 XTX</li>
+                    <li style="padding: 10px 0;"><strong>انتھائي شوقين:</strong> RTX 4090 (24GB VRAM)</li>
+                </ul>
+            </div>
+            
+            <div style="background: var(--gradient-ai); padding: 25px; border-radius: 15px;">
+                <h3 style="color: white; margin-bottom: 15px;">🧠 AI ڊولپرن لاءِ</h3>
+                <ul style="list-style: none; color: white;">
+                    <li style="padding: 10px 0;"><strong>شاگردن لاءِ:</strong> RTX 4060 (16GB جيڪڏهن ممڪن)</li>
+                    <li style="padding: 10px 0;"><strong>محققن لاءِ:</strong> RTX 4090 (24GB) يا استعمال ڪيل A6000 (48GB)</li>
+                    <li style="padding: 10px 0;"><strong>شروعاتي ادارن لاءِ:</strong> 2-4x RTX 4090 يا ڪلائوڊ انسٽينس</li>
+                    <li style="padding: 10px 0;"><strong>وڏن ادارن لاءِ:</strong> NVIDIA H200 ڪلسٽر</li>
+                </ul>
+            </div>
+            
+            <div style="background: var(--gradient-creative); padding: 25px; border-radius: 15px;">
+                <h3 style="color: white; margin-bottom: 15px;">🎨 تخليق ڪندڙ پيشه ورن لاءِ</h3>
+                <ul style="list-style: none; color: white;">
+                    <li style="padding: 10px 0;"><strong>ويڊيو ايڊيٽرن لاءِ:</strong> RTX 4070 يا Apple M3 Max</li>
+                    <li style="padding: 10px 0;"><strong>3D آرٽسٽن لاءِ:</strong> RTX 4080+ وڌيڪ VRAM سان</li>
+                    <li style="padding: 10px 0;"><strong>فوٽوگرافرن لاءِ:</strong> ڪو به جديد GPU ڪم ڪندو</li>
+                    <li style="padding: 10px 0;"><strong>ورڪسٽيشن لاءِ:</strong> RTX 6000 Ada (48GB)</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="recommendation-box">
+            <h3 style="color: #00ffcc; margin-bottom: 15px;">📈 مون جي پروفيشينل راءِ:</h3>
+            <p>مون 10 سالن کان AI انجنيئر جي حيثيت سان ڪم ڪيو آهي. منهنجي راءِ ۾:</p>
+            <ul style="list-style: none; margin-right: 20px; margin-top: 15px;">
+                <li style="padding: 8px 0;">✅ <strong>شاگردن لاءِ:</strong> RTX 4060 16GB (قيمت ۽ پرفارمينس جو بهترين توازن)</li>
+                <li style="padding: 8px 0;">✅ <strong>فريلانسرن لاءِ:</strong> RTX 4070 SUPER (سڀ ڪم ڪري سگھي ٿو)</li>
+                <li style="padding: 8px 0;">✅ <strong>ڪمپنين لاءِ:</strong> NVIDIA A100/H100 ڪلسٽر (ڊيٽا سينٽر لاءِ)</li>
+                <li style="padding: 8px 0;">✅ <strong>سنڌ جي موسم لاءِ:</strong> بهتر ڪولنگ وارا GPU چونڊيو!</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- لغت سيڪشن -->
+    <section id="glossary" class="section">
+        <h2 class="section-title">📖 GPU لغت - پيشه ور جيان ڳالهيو</h2>
+        
+        <div class="glossary">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+                <div>
+                    <h3 style="color: #00d4ff; margin-bottom: 15px;">🔤 بنيادي اصطلاحون</h3>
+                    <p><strong>GPU:</strong> گرافڪس پروسيسنگ يونٽ - متوازن ڪمن لاءِ خاص پروسيسر</p>
+                    <p><strong>VRAM:</strong> وڊيو ريم - GPU جي خاص ميموري (وڌيڪ = وڏن ماڊلن لاءِ بهتر)</p>
+                    <p><strong>TFLOPS:</strong> ٽيرا فلوٽنگ پوائنٽ آپريشن في سيڪنڊ - خام ڪمپيوٽ پاور جي ماپ</p>
+                    <p><strong>CUDA ڪور:</strong> NVIDIA جا متوازن پروسيسر (CPU ڪور جهڙا پر خاص)</p>
+                </div>
+                
+                <div>
+                    <h3 style="color: #ff00cc; margin-bottom: 15px;">⚡ AI/ML اصطلاحون</h3>
+                    <p><strong>Tensor ڪور:</strong> AI ميٽرڪس رياضي لاءِ خاص يونٽ (NVIDIA)</p>
+                    <p><strong>FP16/BF16:</strong> تيز AI ٽريننگ لاءِ گھٽ پرسيزن فارميٽ</p>
+                    <p><strong>LLM:</strong> وڏو لئنگئيج ماڊل (GPT-4 جهڙو) - وڏي VRAM جي ضرورت</p>
+                    <p><strong>فائن ٽيوننگ:</strong> AI ماڊلن کي ڪسٽمائيز ڪرڻ - چڱي GPU جي ضرورت</p>
+                </div>
+                
+                <div>
+                    <h3 style="color: #76b900; margin-bottom: 15px;">🎮 گيمنگ اصطلاحون</h3>
+                    <p><strong>رے ٽريسينگ:</strong> حقيقي روشني جي برتاءَ جو اندازو حقيقي گرافڪس لاءِ</p>
+                    <p><strong>DLSS/FSR:</strong> AI اپسڪيلنگ - گھٽ ريزوليوشن ۾ رينڊر ڪريو، هوشيارائي سان وڏو ڪريو</p>
+                    <p><strong>ريفريش ريٽ:</strong> GPU في سيڪنڊ ڪيترا فریم پيدا ڪري سگھي ٿو</p>
+                    <p><strong>VR ريڊي:</strong> GPU ورچوئل رئیلٽي ايپليڪيشنن کي سنڀالڻ جو قابل آهي</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="urdu-note">
+            <h4 style="color: #ffcc00;">🌍 سنڌي ٽيڪنالاجي ڪميونٽي:</h4>
+            <p>جيڪڏهن توهان سنڌي ٻوليءَ ۾ ٽيڪنالاجي سکڻ چاهيو ٿا، ۽ GPU/AI بابت وڌيڪ ڄاڻڻ چاهيو ٿا، منهنجي گائيڊ تي عمل ڪريو. مون ڪوشش ڪئي آهي هر شيءِ سنڌي ۾ آسان بڻائڻ جي.</p>
+            <p style="margin-top: 10px;"><strong>سنڌ مان سنڌي AI انجنيئر!</strong> 💪</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2025 GPU جو مڪمل گائيڊ | سنيئر AI انجنيئر ۽ ويب ڊوپلپر پاران تخليق ڪيو ويو</p>
+        <p style="margin-top: 10px; font-size: 0.9rem; color: #666688;">
+            هي گائيڊ مسلسل اپڊيٽ ٿيندو رهي ٿو. آخري اپڊيٽ: 2025 جو پهريون ڇهه مهينو
+        </p>
+        <div style="margin-top: 20px;">
+            <a href="#" style="color: #a0a0ff; margin: 0 10px;"><i class="fab fa-github"></i> گٽھب</a>
+            <a href="#" style="color: #a0a0ff; margin: 0 10px;"><i class="fab fa-linkedin"></i> لنڪڊان</a>
+            <a href="#" style="color: #a0a0ff; margin: 0 10px;"><i class="fas fa-blog"></i> سنڌي بلاگ</a>
+        </div>
+        <p style="margin-top: 20px; font-size: 0.8rem; color: #8888aa;">
+            سنڌي ٻوليءَ ۾ ٽيڪنالاجي جي تعليم جي لاءِ - سنڌ جو مستقبل تيڪنالاجيءَ سان
+        </p>
+    </footer>
+
+    <script>
+        function showSection(sectionId) {
+            // سڀني سيڪشنن کي لڪايو
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // سڀني بٽن مان active کلاس هٽايو
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // چونڊيل سيڪشن ڏيکاريو
+            document.getElementById(sectionId).classList.add('active');
+            
+            // ڪلڪ ڪيل بٽن کي active ڪريو
+            event.currentTarget.classList.add('active');
+        }
+
+        // ڪجهه انٽرايڪٽو اثر شامل ڪريو
+        document.querySelectorAll('.gpu-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // پهريون سيڪشن active طور شروع ڪريو
+        document.addEventListener('DOMContentLoaded', function() {
+            showSection('laptops');
+            
+            // راءِ نمبر شامل ڪريو جيڪڏهن سنڌي آهي
+            const isSindhiUser = navigator.language === 'sd' || document.documentElement.lang === 'sd';
+            if (isSindhiUser) {
+                console.log('سنڌي ٻوليءَ ۾ ڀليڪار! سنڌي ٽيڪنالاجي ڪميونٽي ۾ ڀليڪار.');
+            }
+        });
+    </script>
+</body>
+</html>
